@@ -1,30 +1,40 @@
-# ELT comercial de alto rendimiento con Polars y DuckDB
+# Production-Style Retail ELT with Polars & DuckDB
 
-## Problema presentado
+Solución ELT incremental para consolidar ventas, controlar calidad, mantener una
+capa curada idempotente y publicar un modelo dimensional con productos de datos
+para análisis comercial.
 
-La empresa consolidaba archivos de ventas de forma manual y no podía actualizar con rapidez los KPI de ingresos, margen, clientes, productos y canales.
+## Capacidades
 
-## Solución
+- Ingesta por lotes con identificación de archivo, lote y timestamp.
+- Contrato de esquema, reglas de negocio y cuarentena de registros rechazados.
+- Merge idempotente por `order_id` y escritura atómica de snapshot Parquet.
+- Compresión ZSTD y separación `raw/curated/quarantine/serving`.
+- Dimensiones de cliente, producto y canal; hecho de ventas con linaje.
+- Marts diarios, producto, canal y valor de cliente.
+- Auditoría de ejecución, métricas por lote y manifiesto JSON.
+- Pruebas de idempotencia, calidad, cuarentena y reconciliación.
 
-El MVP implementa un flujo ELT reproducible: genera una fuente transaccional, procesa los datos con ejecución *streaming* de Polars, almacena una capa curada en Parquet y construye marts analíticos en DuckDB mediante SQL.
-
-```text
-CSV transaccional -> Polars Lazy/Streaming -> Parquet ZSTD -> DuckDB -> Marts SQL
+```mermaid
+flowchart LR
+    F[Archivos de ventas] --> C[Contrato]
+    C -->|válidos| P[Polars]
+    C -->|rechazados| Q[Cuarentena]
+    P --> M[Merge idempotente]
+    M --> Z[Parquet ZSTD]
+    Z --> D[Modelo dimensional DuckDB]
+    D --> BI[Marts BI]
+    C --> A[Auditoría y manifiesto]
 ```
-
-## Tecnologías
-
-Python, Polars, DuckDB, Parquet, SQL y Pytest.
 
 ## Ejecución
 
 ```bash
 python -m venv .venv
 .venv/Scripts/pip install -r requirements.txt
-.venv/Scripts/python -m src.pipeline --rows 10000
+.venv/Scripts/python -m src.pipeline --rows 10000 --batches 3
 .venv/Scripts/pytest -q
 ```
 
-## Resultado y conclusión
-
-El pipeline transforma 10.000 registros de demostración, valida calidad, evita filas inválidas y deja dos marts listos para consumo por herramientas de BI. La separación entre capas raw, curated y serving permite escalar el mismo patrón a fuentes reales.
+Los datos son sintéticos. Para producción se debe conectar almacenamiento
+administrado, catálogo, orquestador, secretos, alertas y SLA corporativos.

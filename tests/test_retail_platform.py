@@ -6,7 +6,7 @@ import pytest
 from src.retail_platform import build_retail_platform, evaluate_bundle_quality, generate_retail_bundle
 
 
-def test_bundle_covers_commercial_domains_and_is_reproducible() -> None:
+def test_bundle_covers_commercial_domains_and_is_deterministic() -> None:
     first = generate_retail_bundle(rows=500, seed=21)
     second = generate_retail_bundle(rows=500, seed=21)
     assert set(first) == {"orders", "returns", "promotions", "inventory", "fx_rates"}
@@ -53,4 +53,3 @@ def test_platform_builds_profitability_inventory_rfm_and_ledger(tmp_path: Path) 
         "quarantine_order_line",
         "load_ledger",
     } <= tables
-

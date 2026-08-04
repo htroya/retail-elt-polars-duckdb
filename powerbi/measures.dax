@@ -1,0 +1,21 @@
+Ingreso := SUM ( fact_sales[revenue] )
+
+Costo := SUM ( fact_sales[cost] )
+
+Margen := [Ingreso] - [Costo]
+
+Tasa de margen := DIVIDE ( [Margen], [Ingreso] )
+
+Pedidos := DISTINCTCOUNT ( fact_sales[order_id] )
+
+Clientes := DISTINCTCOUNT ( fact_sales[customer_id] )
+
+Unidades := SUM ( fact_sales[quantity] )
+
+Ticket promedio := DIVIDE ( [Ingreso], [Pedidos] )
+
+Ingreso período anterior :=
+CALCULATE ( [Ingreso], DATEADD ( dim_date[date_key], -1, MONTH ) )
+
+Variación ingreso % :=
+DIVIDE ( [Ingreso] - [Ingreso período anterior], [Ingreso período anterior] )

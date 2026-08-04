@@ -1,0 +1,10 @@
+{
+  "dataset": "synthetic_retail_sales",
+  "rows": 10000,
+  "elapsed_seconds": 1.407892,
+  "rows_per_second": 7102.82,
+  "python": "3.12.4",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "scope": "generate_csv_transform_parquet_build_duckdb_export_csv",
+  "warning": "Local single-run benchmark; not a production SLA."
+}

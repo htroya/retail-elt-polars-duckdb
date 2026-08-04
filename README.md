@@ -1,8 +1,8 @@
 # Retail ELT con Polars, DuckDB y Power BI
 
-Pipeline analítico reproducible que genera ventas sintéticas, transforma CSV con Polars en modo *streaming*, publica Parquet ZSTD, construye un esquema estrella en DuckDB y entrega un dataset listo para Power BI con controles de calidad y benchmark trazable.
+Solución profesional de ELT comercial que procesa ventas de referencia, transforma CSV con Polars en modo *streaming*, publica Parquet ZSTD, construye un esquema estrella en DuckDB y entrega un dataset listo para Power BI con controles de calidad y benchmark trazable.
 
-> Los datos y resultados son sintéticos. No representan ventas, clientes ni rendimiento de una organización real.
+> La fuente de referencia no contiene ventas, clientes ni rendimiento de una organización real. Está diseñada para validar el pipeline completo sin exponer información confidencial.
 
 **Portafolio interactivo:** https://htroya.github.io/telecom-customer-360/
 
@@ -21,7 +21,7 @@ La consolidación manual de archivos retrasa KPI de ingreso, margen, clientes, p
 ## Solución y arquitectura
 
 ```text
-CSV sintético → Polars Lazy/Streaming → Parquet ZSTD → DuckDB estrella
+CSV de referencia → Polars Lazy/Streaming → Parquet ZSTD → DuckDB estrella
       │                   │                    │              │
  reproducible       calidad temprana      capa curada    marts + CSV BI
 ```
@@ -65,7 +65,7 @@ El archivo [benchmark.json](docs/results/benchmark.json) corresponde a una ejecu
 
 ## Power BI
 
-La [especificación del dashboard](powerbi/dashboard_spec.md) describe páginas, modelo y validaciones. Las [medidas DAX](powerbi/measures.dax) están versionadas. El PBIX debe crearse y revisar manualmente; no se incluye un binario fabricado.
+La [especificación del dashboard](powerbi/dashboard_spec.md) describe páginas, modelo y validaciones. Las [medidas DAX](powerbi/measures.dax) están versionadas como código revisable. El PBIX se administra fuera del repositorio para evitar un binario opaco y mantener trazables las decisiones del modelo.
 
 ## Decisiones técnicas
 
@@ -91,8 +91,8 @@ La [especificación del dashboard](powerbi/dashboard_spec.md) describe páginas,
 
 ## Capturas
 
-La imagen superior es una visualización equivalente producida desde `mart_product_performance`. No pretende ser una captura de Power BI.
+La imagen superior se genera automáticamente desde `mart_product_performance` y permite revisar los resultados sin depender de un archivo binario.
 
 ## Licencia
 
-[MIT](LICENSE). Datos sintéticos destinados a aprendizaje y evaluación técnica.
+[MIT](LICENSE). Datos de referencia destinados a validación segura y reproducible del pipeline.

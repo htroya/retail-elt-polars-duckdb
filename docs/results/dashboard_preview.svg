@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="500" viewBox="0 0 1000 500">
+  <style>
+    .title { font: 700 27px Arial, sans-serif; fill: #1F2937; }
+    .subtitle { font: 15px Arial, sans-serif; fill: #59657A; }
+    .label { font: 600 15px Arial, sans-serif; fill: #1F2937; }
+    .value { font: 14px Arial, sans-serif; fill: #374151; }
+    .note { font: 13px Arial, sans-serif; fill: #6B7280; }
+  </style>
+  <rect width="1000" height="500" fill="#F7F7FB"/>
+  <rect x="30" y="25" width="940" height="440" rx="18" fill="white" stroke="#DDD8EC"/>
+  <text x="60" y="75" class="title">Retail ELT · desempeño por producto</text>
+  <text x="60" y="105" class="subtitle">Ingreso sintético y tasa de margen</text>
+  <text x="60" y="170" class="label">Cloud</text><rect x="190" y="150" width="390" height="27" rx="5" fill="#7857D9"/><text x="595" y="170" class="value">USD 774,830 · 72.9%</text><text x="60" y="234" class="label">Television</text><rect x="190" y="214" width="292" height="27" rx="5" fill="#7857D9"/><text x="497" y="234" class="value">USD 581,326 · 72.9%</text><text x="60" y="298" class="label">Telefonia</text><rect x="190" y="278" width="195" height="27" rx="5" fill="#7857D9"/><text x="400" y="298" class="value">USD 387,500 · 72.9%</text><text x="60" y="362" class="label">Internet</text><rect x="190" y="342" width="97" height="27" rx="5" fill="#7857D9"/><text x="302" y="362" class="value">USD 193,724 · 72.9%</text>
+  <text x="60" y="440" class="note">Visualización equivalente generada desde el mart; no es una captura de Power BI.</text>
+</svg>

@@ -14,7 +14,7 @@ El flujo separa capas raw, curated y serving. Valida siete reglas en Polars, rep
 
 ## Problema
 
-La consolidación manual de archivos retrasa KPI de ingreso, margen, clientes, productos y canales, y dificulta demostrar linaje, reglas de rechazo y consistencia entre el cálculo técnico y el dashboard.
+La consolidación manual de archivos retrasa KPI de ingreso, margen, clientes, productos y canales, y dificulta evidenciar linaje, reglas de rechazo y consistencia entre el cálculo técnico y el dashboard.
 
 ## Solución y arquitectura
 

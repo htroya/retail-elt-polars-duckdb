@@ -4,6 +4,8 @@ Pipeline analítico reproducible que genera ventas sintéticas, transforma CSV c
 
 > Los datos y resultados son sintéticos. No representan ventas, clientes ni rendimiento de una organización real.
 
+**Portafolio interactivo:** https://htroya.github.io/telecom-customer-360/
+
 ![Vista ejecutiva equivalente](docs/results/dashboard_preview.svg)
 
 ## Resumen ejecutivo

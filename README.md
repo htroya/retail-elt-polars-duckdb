@@ -1,6 +1,6 @@
 # Retail ELT con Polars, DuckDB y Power BI
 
-Solución profesional de ELT comercial que procesa ventas de referencia, transforma CSV con Polars en modo *streaming*, publica Parquet ZSTD, construye un esquema estrella en DuckDB y entrega un dataset listo para Power BI con controles de calidad y benchmark trazable.
+Plataforma ELT comercial que integra pedidos, devoluciones, promociones, inventario y tipos de cambio. Transforma datos con Polars, publica Parquet ZSTD, construye hechos y marts en DuckDB y entrega contratos para Power BI con cuarentena, registro idempotente y controles de calidad.
 
 > La fuente de referencia no contiene ventas, clientes ni rendimiento de una organización real. Está diseñada para validar el pipeline completo sin exponer información confidencial.
 
@@ -75,19 +75,34 @@ La [especificación del dashboard](powerbi/dashboard_spec.md) describe páginas,
 - El CSV desnormalizado simplifica una evaluación rápida; el esquema estrella sigue siendo el destino recomendado.
 - El benchmark cubre generación, transformación, marts y exportación para hacer explícito su alcance.
 
-## Limitaciones
+## Dominio comercial ampliado
 
-- Fuente sintética sin devoluciones, descuentos, impuestos, inventario ni múltiples monedas.
-- Datos en un solo proceso; no hay orquestador, CDC, catálogo empresarial ni almacenamiento remoto.
-- Benchmark de una ejecución local, sensible a hardware, caché y carga del equipo.
-- Sin Power BI Service, gateway, RLS, refresh incremental ni PBIX versionado.
+`src/retail_platform.py` incorpora cinco fuentes relacionadas y conserva su grano operativo. Los importes se convierten a USD por línea; descuentos, costo y margen se calculan antes de agregar. Las devoluciones permanecen en un hecho separado para analizar motivo, monto y días transcurridos.
+
+El modelo publica:
+
+- `fact_order_line`, `fact_return` y `fact_inventory_snapshot`.
+- `mart_unit_economics` por mes, producto, canal y país.
+- `mart_customer_value` con recencia, frecuencia, valor monetario y margen.
+- `mart_inventory_health` con cobertura, punto de reposición y riesgo de quiebre.
+- `mart_promotion_effectiveness` con inversión, ingreso y margen por promoción.
+- `quarantine_order_line`, `load_ledger` y `run_manifest.json` para control operativo.
+
+Consulta la [arquitectura comercial extendida](docs/architecture_extended.md). Las pruebas cubren claves, monedas, promociones, inventario, conciliación económica, exportaciones y repetición segura de lotes.
+
+## Límites de alcance
+
+- Los datos controlados simplifican impuestos, conciliación bancaria y zonas horarias.
+- El registro evita duplicar lotes; captura de cambios desde sistemas fuente depende de sus contratos.
+- El benchmark local no sustituye una prueba de capacidad con volumen y concurrencia objetivo.
+- PBIX, gateway, RLS y despliegue en Power BI Service se administran según el entorno de destino.
 
 ## Próximos pasos
 
-1. Añadir contratos de esquema, cuarentena y métricas por lote.
-2. Incorporar promociones, tiendas, geografía, devoluciones e inventario.
-3. Comparar escenarios con repeticiones, percentiles y archivos de distintos tamaños.
-4. Automatizar publicación, refresh y validación de KPI en Power BI Service.
+1. Acordar contratos, zonas de responsabilidad y ventanas de cierre con sistemas fuente.
+2. Incorporar captura de cambios y tratamiento de hechos tardíos por origen.
+3. Añadir impuestos, costo logístico, atribución y pronóstico de demanda.
+4. Publicar modelo semántico, RLS y actualización incremental en Power BI Service.
 
 ## Capturas
 
